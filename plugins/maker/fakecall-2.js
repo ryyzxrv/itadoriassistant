@@ -13,7 +13,7 @@ import FormData from 'form-data'
 const te = ItadoriRuntime.te;
 
   const pluginConfig = {
-      name: ['fakecall', 'fakecall-android', 'fakecall-ios'],
+      name: ['fakecall-android', 'fakecall-ios'],
       alias: ['fakecallwa'],
       category: "maker",
       description: 'Membuat gambar fake call WhatsApp (Tersedia versi Android dan iOS)',

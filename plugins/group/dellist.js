@@ -6,8 +6,8 @@ import {
 } from "../../src/lib/features/group-lists.js"
 
 const pluginConfig = {
-  name: "dellist",
-  alias: ["hapuslist", "removelist"],
+  name: "delreply",
+  alias: ["hapusreply"],
   category: "group",
   description: "Hapus list jawaban otomatis dari grup",
   usage: ".dellist <nama>",

@@ -121,7 +121,7 @@ const pluginConfig = {
 
           m.reply(m.chat, `✅ Berhasil memasak *${count} ${type}* 🍽️`, m);
       } catch (e) {
-          log('[plugin error]', e?.message || String(e).slice(0, 200));
+          console.log('[plugin error]', e?.message || String(e).slice(0, 200));
           m.reply('Error');
       }
   };

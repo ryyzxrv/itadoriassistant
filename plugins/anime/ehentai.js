@@ -120,7 +120,7 @@ const ItadoriWrapPlugin = ItadoriRuntime.ItadoriWrapPlugin;
         await sock.sendMessage(m.chat, { image: { url } }, { quoted: m })
       }
     } catch (e) {
-      log('[plugin error]', e?.message || String(e).slice(0, 200))
+      console.log('[plugin error]', e?.message || String(e).slice(0, 200))
       m.reply(`❌ Gagal: ${e.message}`)
     }
   }

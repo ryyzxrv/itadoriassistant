@@ -77,7 +77,7 @@ Kamu Mendapatkan ${count * 1}`.trim();
               }
           } else conn.reply(m.chat, `Uang Kamu Tidak Mencukupi Untuk Casino Silahkan *.claim* Terlebih Dahulu!`.trim(), m);
       } catch (e) {
-          log('[plugin error]', e?.message || String(e).slice(0, 200));
+          console.log('[plugin error]', e?.message || String(e).slice(0, 200));
           m.reply('Error!!');
       } finally {
           delete conn.casino[m.chat];

@@ -82,7 +82,7 @@ const ImageUploadService = ItadoriRuntime.ImageUploadService;
       m.react("✅");
       await sock.sendMedia(m.chat, buf, null, m, { type: "image" });
     } catch (e) {
-      log('[plugin error]', e?.message || String(e).slice(0, 200));
+      console.log('[plugin error]', e?.message || String(e).slice(0, 200));
       m.react("☢");
       m.reply(te(m.prefix, m.command, m.pushName));
     }

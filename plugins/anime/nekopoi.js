@@ -362,7 +362,7 @@ import { promisify } from 'node:util'
           if (!posts.length) return m.reply('Tidak ditemukan.')
           return m.reply(listText(`HASIL: ${input}`, posts))
       } catch (e) {
-          log('[plugin error]', e?.message || String(e).slice(0, 200))
+          console.log('[plugin error]', e?.message || String(e).slice(0, 200))
           return m.reply(`❌ Gagal: ${String(e.message).split('\n').filter(Boolean).slice(-2).join(' ').slice(0, 200)}`)
       }
   }

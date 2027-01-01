@@ -7,8 +7,8 @@
 ————–· 「 YT: RayvenY 」·–————
  */
 const pluginConfig = {
-    name: 'pinchat',
-    alias: ['pinmsg', 'pinpesan'],
+    name: 'pinmsg',
+    alias: ['pinpesan'],
     category: 'group',
     description: 'Pin pesan penting di grup',
     usage: '.pinchat (reply pesan)',

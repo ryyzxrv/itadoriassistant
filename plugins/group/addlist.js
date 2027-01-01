@@ -8,8 +8,8 @@ import {
 } from "../../src/lib/features/group-lists.js"
 
 const pluginConfig = {
-  name: "addlist",
-  alias: ["tambahlist", "newlist"],
+  name: "addreply",
+  alias: ["newreply"],
   category: "group",
   description: "Tambah list jawaban otomatis untuk grup",
   usage: ".addlist <nama> | <isi> (atau reply pesan teks)",
@@ -44,8 +44,8 @@ async function handler(m, { args, text, prefix, db }) {
   name = normalizeGroupListKey(name)
   if (!name || !content) {
     return m.reply(
-      `Format: \`${prefix}addlist <nama> | <isi>\`\n` +
-      `Atau reply pesan teks dengan \`${prefix}addlist <nama>\`.`
+      `Format: \`${prefix}addreply <nama> | <isi>\`\n` +
+      `Atau reply pesan teks dengan \`${prefix}addreply <nama>\`.`
     )
   }
   if (name.length > MAX_LIST_NAME_LENGTH) {

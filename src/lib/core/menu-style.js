@@ -1,7 +1,10 @@
 import fs from "fs";
 import path from "path";
+import config from "../../../config.js";
 
-const FILE = path.join(process.cwd(), "database", "main", "menustyle.json");
+// Ikuti path database yang dikonfigurasi (config.database.path), bukan path tetap.
+const DB_DIR = path.resolve(process.cwd(), config.database?.path || "./database/main");
+const FILE = path.join(DB_DIR, "menustyle.json");
 const SMALL = "ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ";
 
 export const fancy = (text) =>

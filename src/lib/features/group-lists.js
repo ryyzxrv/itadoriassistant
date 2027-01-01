@@ -41,7 +41,7 @@ export function findGroupListMatches(lists, value) {
 export function renderGroupListNames(lists) {
   const names = Object.keys(lists)
   if (!names.length) {
-    return `Belum ada list di grup ini.\nAdmin dapat membuatnya dengan \`.addlist <nama> | <isi>\`.`
+    return `Belum ada list di grup ini.\nAdmin dapat membuatnya dengan \`.addreply <nama> | <isi>\`.`
   }
 
   return (

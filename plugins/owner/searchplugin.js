@@ -159,7 +159,7 @@ async function handler(m, { sock }) {
         `╰┈┈⬡`,
     );
   } catch (error) {
-    log('[plugin error]', error?.message || String(error).slice(0, 200));
+    console.log('[plugin error]', error?.message || String(error).slice(0, 200));
     await m.react("☢");
     await m.reply(te(m.prefix, m.command, m.pushName));
   }

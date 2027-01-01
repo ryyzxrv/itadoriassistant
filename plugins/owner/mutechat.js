@@ -7,7 +7,7 @@
 ————–· 「 YT: RayvenY 」·–————
  */
 const pluginConfig = {
-    name: ['mutechat', 'mute'],
+    name: ['mutechat'],
     alias: [],
     category: 'owner',
     description: 'Mute/unmute chat',
