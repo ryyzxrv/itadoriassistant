@@ -589,7 +589,10 @@ class Database {
     return this.db.data.stats || {};
   }
 
-  resetAllEnergi(defaultEnergi = 25, premiumEnergi = -1) {
+  resetAllEnergi(
+    defaultEnergi = config.energi?.default ?? 25,
+    premiumEnergi = config.energi?.premium ?? -1,
+  ) {
     let count = 0;
     for (const jid of Object.keys(this.db.data.users)) {
       const user = this.db.data.users[jid];

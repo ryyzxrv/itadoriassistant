@@ -1,12 +1,12 @@
 import te from "../../src/lib/data/data-error.js";
 
 const config = {
-  name: "remini",
-  alias: ["hd", "enhance", "upscale"],
+  name: "hd",
+  alias: ["enhance", "upscale", "hd2", "hdr"],
   category: "tools",
   description: "Enhance gambar jadi HD",
-  usage: ".remini (reply gambar)",
-  example: ".remini",
+  usage: ".hd (reply gambar)",
+  example: ".hd",
   cooldown: 15,
   energi: 1,
   isEnabled: true,
@@ -44,7 +44,7 @@ async function handler(m, { sock }) {
 
   if (!img) {
     return m.reply(
-      `*🪁 HD IMAGE*\n> Reply gambar yang mau dijernihkan\n\n\`\`\`${m.prefix}remini\`\`\``
+      `*🪁 HD IMAGE*\n> Reply gambar yang mau dijernihkan\n\n\`\`\`${m.prefix}hd\`\`\``
     );
   }
 

@@ -332,11 +332,32 @@ function registerPlugin(plugin) {
     return false;
   }
 
+  const relFile = plugin.filePath
+    ? path.relative(process.cwd(), plugin.filePath)
+    : "(tanpa file)";
+
   for (const n of names) {
+    const existing = pluginStore.commands.get(n);
+    if (existing && existing !== plugin) {
+      const existingFile = existing.filePath
+        ? path.relative(process.cwd(), existing.filePath)
+        : "(tanpa file)";
+      logger.warn(
+        "plugin",
+        `duplicate command '${n}': ${relFile} menimpa ${existingFile}`,
+      );
+    }
     pluginStore.commands.set(n, plugin);
   }
 
   for (const a of aliases) {
+    const existingTarget = pluginStore.aliases.get(a);
+    if (existingTarget && existingTarget !== primaryName) {
+      logger.warn(
+        "plugin",
+        `duplicate alias '${a}': ${relFile} menimpa alias milik '${existingTarget}'`,
+      );
+    }
     pluginStore.aliases.set(a, primaryName);
   }
 

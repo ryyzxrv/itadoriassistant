@@ -12,11 +12,11 @@ import fs from "fs";
 import path from "path";
 import te from "../../src/lib/core/error.js";
 const pluginConfig = {
-  name: "get",
-  alias: ["fetch", "http", "request", "curl"],
+  name: "http",
+  alias: ["curl", "request"],
   category: "owner",
   description: "Advanced HTTP request tool (Owner Only)",
-  usage: ".get <url> [options]",
+  usage: ".http <url> [options]",
   example:
     '.get https://api.example.com --method POST --json {"key":"value"} --header "Authorization: Bearer token"',
   isOwner: true,

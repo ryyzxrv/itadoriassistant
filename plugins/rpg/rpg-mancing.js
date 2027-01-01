@@ -85,7 +85,7 @@ ${usedPrefix}cook
           user.lastfishing = now;
       } catch (e) {
           conn.reply(m.chat, 'Error', m);
-          log('[plugin error]', e?.message || String(e).slice(0, 200));
+          console.log('[plugin error]', e?.message || String(e).slice(0, 200));
       }
   };
 

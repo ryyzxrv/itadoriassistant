@@ -7,11 +7,11 @@
 ————–· 「 YT: RayvenY 」·–————
  */
 const pluginConfig = {
-    name: "savekontak",
-    alias: ["sv", "svkontak"],
+    name: "savekontakvcf",
+    alias: ["svcf"],
     category: "owner",
     description: "Menyimpan kontak dari grup menjadi file VCF",
-    usage: ".savekontak <nama>",
+    usage: ".savekontakvcf get <nama|all>",
     example: ".savekontak Fulan",
     isOwner: true,
     isPremium: false,

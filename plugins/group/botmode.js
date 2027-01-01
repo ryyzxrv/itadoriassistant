@@ -16,7 +16,7 @@ const pluginConfig = {
     example: '.botmode store',
     isOwner: false,
     isPremium: false,
-    isGroup: true,
+    isGroup: false,
     isPrivate: false,
     isAdmin: true,
     cooldown: 5,
@@ -63,8 +63,13 @@ function handler(m, { sock }) {
     let mode = (args[0] || '').toLowerCase()
     const flags = args.slice(1).map(f => f.toLowerCase())
 
-    const groupData = db.getGroup(m.chat) || {}
-    const currentMode = groupData.botMode || 'all'
+    if (!m.isGroup && !m.isOwner) {
+        return m.reply('🔒 Khusus owner untuk mode global.')
+    }
+
+    const groupData = m.isGroup ? (db.getGroup(m.chat) || {}) : {}
+    const globalMode = db.setting('botMode') || 'all'
+    const currentMode = m.isGroup ? (groupData.botMode || globalMode) : globalMode
 
     if (!mode) {
         let modeList = ''
@@ -77,12 +82,13 @@ function handler(m, { sock }) {
         return m.reply(
             `🔧 *ʙᴏᴛ ᴍᴏᴅᴇ*\n\n` +
             `> Mode saat ini: *${currentMode.toUpperCase()}* (${MODES[currentMode]?.name || 'Unknown'})\n` +
+            (m.isGroup ? `> Mode global: *${globalMode.toUpperCase()}*\n` : '') +
             `\n╭─「 📋 *ᴘɪʟɪʜᴀɴ* 」\n` +
             `${modeList}` +
             `╰───────────────\n\n` +
             `*ꜰʟᴀɢ sᴛᴏʀᴇ:*\n` +
             `> \`${m.prefix}botmode store\` - Manual order\n\n` +
-            `> _Pengaturan per-grup_`
+            `> _${m.isGroup ? 'Pengaturan per-grup' : 'Pengaturan global'}_`
         )
     }
 
@@ -90,7 +96,16 @@ function handler(m, { sock }) {
         return m.reply(`❌ Mode tidak valid. Pilihan: \`${Object.keys(MODES).join(', ')}\``)
     }
 
-
+    if (!m.isGroup) {
+        db.setting('botMode', mode)
+        db.save()
+        m.react('✅')
+        return m.reply(
+            `✅ *ᴍᴏᴅᴇ ɢʟᴏʙᴀʟ ᴅɪᴜʙᴀʜ*\n\n` +
+            `> Mode: *${mode.toUpperCase()}* (${MODES[mode].name})\n` +
+            `> ${MODES[mode].desc}`
+        )
+    }
 
     const newGroupData = {
         ...groupData,

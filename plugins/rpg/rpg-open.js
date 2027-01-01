@@ -9,12 +9,12 @@
 import { ItadoriRuntime } from '../../src/lib/system/bridge.js'
 
 const pluginConfig = {
-    name: "open",
+    name: "rpgopen",
     alias: [],
     category: "rpg",
     description: "Fitur RPG open",
-    usage: ".open",
-    example: ".open",
+    usage: ".rpgopen",
+    example: ".rpgopen",
     isOwner: false,
     isPremium: false,
     isGroup: false,

@@ -110,7 +110,7 @@ async function handler(m, { sock }) {
         `- *Kode Unik* → \`${data.uniqcode}\``,
     );
   } catch (e) {
-    log('[plugin error]', e?.message || String(e).slice(0, 200));
+    console.log('[plugin error]', e?.message || String(e).slice(0, 200));
     m.react("☢");
     m.reply(te(m.prefix, m.command, m.pushName));
   }

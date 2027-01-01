@@ -60,7 +60,7 @@ const pluginConfig = {
       }, { quoted: m })
       await m.react('✅')
     } catch (e) {
-      log('[plugin error]', e?.message || String(e).slice(0, 200))
+      console.log('[plugin error]', e?.message || String(e).slice(0, 200))
       await m.react('❌')
       m.reply(typeof e === 'string' ? e : `❌ Gagal mengambil audio Instagram.\n> ${e?.message || ''}`)
     } finally {

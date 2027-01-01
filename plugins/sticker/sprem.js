@@ -12,7 +12,7 @@ const sendPremiumSticker = ItadoriRuntime.sendPremiumSticker;
 
 const pluginConfig = {
     name: "sprem",
-    alias: [],
+    alias: ["stickerpremium", "premiumsticker"],
     category: "sticker",
     description: "sprem",
     usage: ".sprem",

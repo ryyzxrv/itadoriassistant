@@ -8,7 +8,7 @@ import { runAudit, formatReport } from "../../src/lib/core/plugin-audit.js";
 
 export const config = {
   name: "pluginscheck",
-  alias: ["checkplugins", "auditplugins", "plugincheck"],
+  alias: ["checkplugins", "auditplugins", "plugincheck", "plugintest", "auditplugin"],
   category: "owner",
   description: "Audit plugin: syntax, import, dry-run, dan Gemini",
   usage: ".pluginscheck [1-4 / syntax|dry|gemini|full] [folder] [--force]",

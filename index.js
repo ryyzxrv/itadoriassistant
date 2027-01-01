@@ -133,9 +133,6 @@ function startDevWatcher(pluginsPath) {
           if (result.success) logger.warn("plugin", `removed ${filename}`);
           return;
         }
-        if (update.connection === "close") {
-          stopTikTokVideoNotifScheduler();
-        }
 
         try {
           const stats = fs.statSync(fullPath);
