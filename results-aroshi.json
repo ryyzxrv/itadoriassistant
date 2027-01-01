@@ -1,0 +1,14 @@
+[
+  {
+    "success": true,
+    "plan": "Premium",
+    "quality": "4K Ultra HD",
+    "country": "Unknown",
+    "url": "https://netflix.com/?nftoken=BgiOxuvcAxLCAR%2BD0ceGdGYyOAqqv2MpdeUdiO9wAJ2f9%2FKvnlLJ%2F5ay%2BmJrqO91BH7eCYblb4U7iRO5L%2FjJD8MOpT4C0Uz%2BAZINB0pJXjz%2BX5pSlZC156adyvG1uhJeflAQiJpHxfs9%2F1vPJzTNEABbPKBeJW6c2B9BOXVAEN%2Fm93w7jFe0wj314Mll1r8f98A0Ii1F8JLd%2BzBrxibeKe5eo19wXDsn6uz3GKo%2B6JdutFaa60sIdlVSJ3nTnmL8f4RptTOz%2FyFTMXcCGAYiDgoMEejaFOSupdVfQcDt",
+    "expires": "2026-12-31 10:18:00",
+    "pool": {
+      "plan": "premium",
+      "available": 6
+    }
+  }
+]

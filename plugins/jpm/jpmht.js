@@ -1,0 +1,53 @@
+/**
+———–·「 Information 」·–———
+✧ bot name: Itadori assistant
+✧ getsc & website: Rayvenspace.my.id
+✧ creator/dev: Rayven
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: RayvenY 」·–————
+ */
+import { ItadoriRuntime } from '../../src/lib/system/bridge.js'
+
+const jpmGroups = ItadoriRuntime.jpmGroups;
+const jpmCfg = ItadoriRuntime.jpmCfg;
+const jpmLoop = ItadoriRuntime.jpmLoop;
+const getMedia = ItadoriRuntime.getMedia;
+const mediaContent = ItadoriRuntime.mediaContent;
+const tagList = ItadoriRuntime.tagList;
+
+const pluginConfig = {
+    name: "jpmht",
+    alias: [],
+    category: "jpm",
+    description: "Fitur jpm jpmht",
+    usage: ".jpmht",
+    example: ".jpmht",
+    isOwner: true,
+    isPremium: false,
+    isGroup: false,
+    isPrivate: false,
+    cooldown: 5,
+    energi: 0,
+    isEnabled: true
+}
+
+  async function handler(m, { sock, text, reply, example }) {
+      const media = await getMedia(m, ['image', 'video', 'document', 'audio'])
+      const caption = text || media?.caption || m.quoted?.text || ''
+      if (!caption && !media) return example('pesan  (atau kirim/reply foto, video, dokumen, audio)')
+
+      const groups = await jpmGroups(sock)
+      const cfg = jpmCfg()
+      const delay = cfg.delayJpmTag
+      const tipe = media ? media.kind.toUpperCase() + (caption ? ' + Teks' : '') : 'Teks (HideTag)'
+      await reply(`*▢ PROSES JPM HIDETAG*\n• Total grup : ${groups.length}\n• Tipe : ${tipe}\n• Delay : ${delay}ms`)
+
+      const { ok, fail } = await jpmLoop(groups, delay, g => {
+          const { mentions } = tagList(g)
+          return sock.sendMessage(g.id, media ? mediaContent(media, caption, mentions) : { text: caption, mentions })
+      })
+
+      return reply(`*▢ JPM HIDETAG SELESAI*\n• Berhasil : ${ok} grup\n• Gagal : ${fail} grup`)
+  }
+
+export { pluginConfig as config, handler }

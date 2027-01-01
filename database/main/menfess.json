@@ -1,0 +1,30 @@
+{
+  "menfess": {
+    "3SAT6": {
+      "from": "6282241923621@s.whatsapp.net",
+      "to": "6285167245166@s.whatsapp.net",
+      "t": 1798453665066,
+      "last": 1798453665066,
+      "pesan": "lopyu alma",
+      "log": [
+        {
+          "by": "a",
+          "t": 1798453665066,
+          "pesan": "lopyu alma"
+        }
+      ],
+      "kirim": [
+        "3EB04CBD9FED1D973D70CA"
+      ]
+    }
+  },
+  "menfessMsg": {
+    "3EB04CBD9FED1D973D70CA": "3SAT6"
+  },
+  "menfessPair": {},
+  "menfessBlock": {
+    "0": true
+  },
+  "menfessBan": {},
+  "menfessLapor": {}
+}

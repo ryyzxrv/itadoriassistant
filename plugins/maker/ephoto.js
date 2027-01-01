@@ -1,0 +1,75 @@
+/**
+———–·「 Information 」·–———
+✧ bot name: Itadori assistant
+✧ getsc & website: Rayvenspace.my.id
+✧ creator/dev: Rayven
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: RayvenY 」·–————
+ */
+import { ItadoriRuntime } from '../../src/lib/system/bridge.js'
+
+const pluginConfig = {
+    name: "ephoto",
+    alias: [],
+    category: "maker",
+    description: "ephoto",
+    usage: ".ephoto",
+    example: ".ephoto",
+    isOwner: false,
+    isPremium: false,
+    isGroup: false,
+    isPrivate: false,
+    cooldown: 5,
+    energi: 0,
+    isEnabled: true
+}
+
+
+
+  const EFFECTS = [
+      'glitchtext',
+      'writetext',
+      'advancedglow',
+      'typographytext',
+      'pixelglitch',
+      'neonglitch',
+      'flagtext',
+      'flag3dtext',
+      'deletingtext',
+      'blackpinkstyle',
+      'glowingtext',
+      'underwatertext',
+      'logomaker',
+      'cartoonstyle',
+      'papercutstyle',
+      'watercolortext',
+      'effectclouds',
+      'blackpinklogo',
+      'gradienttext',
+      'summerbeach',
+      'luxurygold',
+      'multicoloredneon',
+      'sandsummer',
+      'galaxywallpaper',
+      '1917style',
+      'makingneon',
+      'royaltext',
+      'freecreate',
+      'galaxystyle',
+      'amongustext',
+      'rainytext',
+      'lighteffects',
+  ]
+
+  async function handler(m, { reply, prefix }) {
+      const list = EFFECTS.map(e => `• \`${prefix}${e}\``).join('\n')
+
+      return reply(
+          `🎨 *ᴇᴘʜᴏᴛᴏ ᴇꜰꜰᴇᴄᴛs*\n\n` +
+          `> Buat efek text keren!\n\n` +
+          `╭┈┈⬡「 📋 *ᴅᴀꜰᴛᴀʀ ᴇꜰᴇᴋ* 」\n${list}\n╰┈┈┈┈┈┈┈┈⬡\n\n` +
+          `> *Contoh:* ${prefix}glitchtext Itadori Assistant`
+      )
+  }
+
+export { pluginConfig as config, handler }

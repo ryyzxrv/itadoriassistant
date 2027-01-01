@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.*
+!.env.example
+
+**/session/
+**/sessions/
+**/auth_info/
+**/backup-session/
+
+*.log
+npm-debug.log*
+.DS_Store
+
+storage/session/
+database/backup-session/

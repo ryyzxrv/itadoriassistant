@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "intervalMs": 3600000,
+  "intervalStr": "1h",
+  "lastBackup": "2027-01-01T05:00:07.039Z",
+  "backupCount": 25
+}
