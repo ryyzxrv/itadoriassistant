@@ -8,7 +8,7 @@
  */
 const config = {
     name: 'shindaratensei',
-    alias: ['shindaratensei'],
+    alias: [],
     category: 'group',
     description: 'Keluarkan semua member biasa; admin dan bot tetap aman',
     usage: '.shindaratensei',

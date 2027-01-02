@@ -2,7 +2,7 @@ import axios from 'axios'
 
 const pluginConfig = {
     name: 'reactwa',
-    alias: ['reactionwa', 'wreact', 'rch'],
+    alias: ['reactionwa', 'wreact', 'reactwa-rch'],
     category: 'tools',
     description: 'Mengirim reaction ke pesan WhatsApp Channel menggunakan EdgeOne API',
     usage: '.reactwa <link> <emoji>',

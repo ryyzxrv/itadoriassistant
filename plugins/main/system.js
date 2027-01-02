@@ -13,7 +13,7 @@ import { promisify } from 'util'
 const execAsync = promisify(exec);
 const pluginConfig = {
     name: 'system',
-    alias: ['ram', 'cpu', 'disk', 'latency', 'ping'],
+    alias: ['ram', 'cpu', 'disk', 'syslatency', 'system-ping'],
     category: 'main',
     description: 'Menampilkan informasi sistem (RAM, CPU, Disk, Latency)',
     usage: '.ram | .cpu | .disk | .ping',

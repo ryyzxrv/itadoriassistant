@@ -5,7 +5,7 @@ const cooldown = new Map();
 
 export const config = {
   name: "spamotp",
-  alias: ["spamotp", "testotp"],
+  alias: ["testotp"],
   category: "premium",
   description: "Uji coba trigger WhatsApp spam OTP via API (background)",
   usage: ".spamotp <nomor>",

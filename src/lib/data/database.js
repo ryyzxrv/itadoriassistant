@@ -40,6 +40,7 @@ class Database {
       menfess: false,
       gemini: false,
     };
+    this.writeVersions = {};
     this.db = {
       data: {
         users: {},
@@ -147,34 +148,39 @@ class Database {
       this.startFlushTimer();
       this.registerShutdownHooks();
 
-      const currentDefault = config.energi?.default ?? 25;
+      const currentDefault = this.getDefaultLimit();
       const currentPremium = config.energi?.premium ?? 100;
       const lastDefault = this.db.data.settings._lastEnergiDefault;
       const lastPremium = this.db.data.settings._lastEnergiPremium;
 
-      if (lastDefault !== currentDefault || lastPremium !== currentPremium) {
-        const users = this.db.data.users;
-        let synced = 0;
-        for (const jid in users) {
-          const u = users[jid];
-          if (u.energi === -1) continue;
-          if (u.isPremium) {
-            u.energi = currentPremium;
-          } else {
-            u.energi = currentDefault;
-          }
+      // Jangan reset limit user yang sudah ada. Hanya isi user yang belum punya
+      // nilai energi, supaya limit hasil .addlimit tidak hilang saat restart.
+      const users = this.db.data.users;
+      let synced = 0;
+      for (const jid in users) {
+        const u = users[jid];
+        if (!u || typeof u !== "object") continue;
+        if (u.energi === undefined || u.energi === null) {
+          u.energi = u.isPremium ? currentPremium : currentDefault;
           synced++;
         }
+      }
+      let settingsChanged = false;
+      if (lastDefault !== currentDefault) {
         this.db.data.settings._lastEnergiDefault = currentDefault;
+        settingsChanged = true;
+      }
+      if (lastPremium !== currentPremium) {
         this.db.data.settings._lastEnergiPremium = currentPremium;
-        this.markDirty("users");
-        this.markDirty("settings");
-        if (synced > 0) {
-          logger.info(
-            "database",
-            `energi sync ${synced} user di-update (default: ${currentDefault}, premium: ${currentPremium})`,
-          );
-        }
+        settingsChanged = true;
+      }
+      if (synced > 0) this.markDirty("users");
+      if (settingsChanged) this.markDirty("settings");
+      if (synced > 0) {
+        logger.info(
+          "database",
+          `energi awal diisi untuk ${synced} user (default: ${currentDefault}, premium: ${currentPremium})`,
+        );
       }
 
       this.ready = true;
@@ -219,6 +225,7 @@ class Database {
 
   markDirty(key) {
     this.dirty[key] = true;
+    this.writeVersions[key] = (this.writeVersions[key] || 0) + 1;
   }
 
   flushDirty() {
@@ -238,6 +245,7 @@ class Database {
     if (!this._writing) this._writing = new Set();
     if (!this._pendingWrite) this._pendingWrite = new Set();
     this._writing.add(key);
+    const version = this.writeVersions[key] || 0;
     try {
       const filePath =
         this.stores[key].adapter?.filename ||
@@ -246,6 +254,15 @@ class Database {
       const json = JSON.stringify(data, null, 2);
       const temp = filePath + ".tmp";
       await fs.promises.writeFile(temp, json, "utf-8");
+      if ((this.writeVersions[key] || 0) !== version) {
+        // Data berubah saat proses tulis berjalan; jangan timpa versi yang lebih baru.
+        try {
+          await fs.promises.unlink(temp);
+        } catch {}
+        this._writing.delete(key);
+        if (this.dirty[key]) this._asyncWrite(key).catch(() => {});
+        return;
+      }
       await fs.promises.rename(temp, filePath);
       this.dirty[key] = false;
     } catch {}
@@ -261,6 +278,7 @@ class Database {
       try {
         this.stores[key].write();
         this.dirty[key] = false;
+        this.writeVersions[key] = (this.writeVersions[key] || 0) + 1;
       } catch {}
     }
   }
@@ -351,6 +369,28 @@ class Database {
     }
   }
 
+  // Simpan satu store langsung ke disk (sinkron), tanpa menunggu flush timer.
+  persist(key) {
+    const store = this.stores?.[key];
+    if (!store) return false;
+    try {
+      store.write();
+      if (key in this.dirty) this.dirty[key] = false;
+      this.writeVersions[key] = (this.writeVersions[key] || 0) + 1;
+      return true;
+    } catch (error) {
+      logger.error("database", `gagal menyimpan ${key}: ${error.message}`);
+      return false;
+    }
+  }
+
+  // Satu sumber nilai limit default: pengaturan database, lalu config.
+  getDefaultLimit() {
+    const stored = Number(this.db.data.settings?.defaultLimit);
+    if (Number.isSafeInteger(stored) && stored > 0) return stored;
+    return config.energi?.default ?? 25;
+  }
+
   getUser(jid) {
     if (!jid) return null;
     const cleanJid = String(jid).replace(/@.+/g, "").split(":")[0];
@@ -368,9 +408,7 @@ class Database {
       existing.balance !== undefined ? existing.balance : 0;
     if (existing.balance !== undefined) delete existing.balance;
     const existingLimit =
-      existing.limit !== undefined
-        ? existing.limit
-        : (this.db.data.settings?.defaultLimit ?? config.energi?.default ?? 25);
+      existing.limit !== undefined ? existing.limit : this.getDefaultLimit();
     if (existing.limit !== undefined) delete existing.limit;
 
     const pick = (key, fallback) =>
@@ -445,6 +483,7 @@ class Database {
       const premiumEnergi = config.energi?.premium ?? -1;
       const isOwnerUser = config.isOwner(jid);
       const isPremiumUser = config.isPremium(jid);
+      // Owner selalu unlimited saat config owner = -1.
       if (isOwnerUser && ownerEnergi === -1) return -1;
       if (isPremiumUser && premiumEnergi === -1) return -1;
     } catch {}
@@ -589,14 +628,21 @@ class Database {
     return this.db.data.stats || {};
   }
 
-  resetAllEnergi(
-    defaultEnergi = config.energi?.default ?? 25,
-    premiumEnergi = config.energi?.premium ?? -1,
-  ) {
+  resetAllEnergi(defaultEnergi, premiumEnergi) {
+    const targetDefault = Number.isSafeInteger(defaultEnergi) && defaultEnergi >= 0
+      ? defaultEnergi
+      : this.getDefaultLimit();
+    const premiumCfg = config.energi?.premium ?? 100;
+    const targetPremium = Number.isSafeInteger(premiumEnergi) && premiumEnergi >= 0
+      ? premiumEnergi
+      : premiumCfg;
     let count = 0;
     for (const jid of Object.keys(this.db.data.users)) {
       const user = this.db.data.users[jid];
-      user.energi = user.isPremium ? premiumEnergi : defaultEnergi;
+      if (!user || typeof user !== "object") continue;
+      // -1 = unlimited permanen, jangan direset.
+      if (user.energi === -1) continue;
+      user.energi = user.isPremium ? targetPremium : targetDefault;
       count++;
     }
     this.markDirty("users");

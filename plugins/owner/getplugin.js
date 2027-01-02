@@ -13,7 +13,7 @@ import { AIRich } from "../../src/lib/core/builder.js";
 
 const pluginConfig = {
   name: "getplugin",
-  alias: ["cekplugin", "gp", "getcode", "plugincode", "sourcecode"],
+  alias: ["cekplugin", "gp", "getplugin-getcode", "plugincode", "sourcecode"],
   category: "owner",
   description: "Dapatkan source code plugin",
   usage: ".getplugin <nama plugin>",

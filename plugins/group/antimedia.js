@@ -10,7 +10,7 @@ import { getDatabase } from "../../src/lib/data/database.js";
 import config from "../../config.js";
 const pluginConfig = {
   name: "antimedia",
-  alias: ["am", "nomedia"],
+  alias: ["antim", "nomedia"],
   category: "group",
   description: "Mengatur antimedia di grup (blokir gambar/video/audio/dokumen)",
   usage: ".antimedia <on/off>",

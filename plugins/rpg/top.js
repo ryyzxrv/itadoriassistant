@@ -13,7 +13,7 @@ const fmt = ItadoriRuntime.fiturFmt;
 
 const pluginConfig = {
     name: "top",
-    alias: ["toplevel", "topmoney", "toplimit", "topexp", "topbank"],
+    alias: ["top-toplevel", "topmoney", "toplimit", "topexp", "topbank"],
     category: "rpg",
     description: "top level",
     usage: ".top level",

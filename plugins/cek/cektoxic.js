@@ -10,7 +10,7 @@ import { runCekAnimation } from '../../src/lib/system/cek-engine.js'
 
 const pluginConfig = {
   name: 'cektoxic',
-  alias: ['toxic'],
+  alias: ['cektoxic-toxic'],
   category: 'cek',
   description: 'Cek tingkat ketoxican (radar hiburan interaktif)',
   usage: '.cektoxic [@user / reply / nama]',

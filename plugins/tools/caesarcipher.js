@@ -4,7 +4,7 @@
  */
 const pluginConfig = {
   name: "caesarcipher",
-  alias: ["caesar"],
+  alias: ["caesarcipher-caesar"],
   category: "tools",
   description: "Caesar cipher (format: teks|shift)",
   usage: ".caesarcipher <teks>",

@@ -3,7 +3,7 @@ import te from "../../src/lib/data/data-error.js";
 import { sendToolsPreview, saluranCtx } from "../../src/lib/data/data-context.js";
 const pluginConfig = {
   name: "ipwho",
-  alias: ["ip", "iplookup", "ipinfo"],
+  alias: ["ipwho-ip", "iplookup", "ipinfo"],
   category: "tools",
   description: "Lookup informasi IP address",
   usage: ".ipwho <ip>",

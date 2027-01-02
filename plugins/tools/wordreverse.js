@@ -4,7 +4,7 @@
  */
 const pluginConfig = {
   name: "wordreverse",
-  alias: ["balikkata"],
+  alias: ["wordreverse-balikkata"],
   category: "tools",
   description: "Balik tiap kata (bukan seluruh teks)",
   usage: ".wordreverse <teks>",

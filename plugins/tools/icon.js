@@ -432,7 +432,7 @@ function fmtUptime(ms) {
 
 const pluginConfig = {
     name: "web2apk",
-    alias: ["webtoapk", "w2apk", "buildapk", "apkweb"],
+    alias: ["icon-webtoapk", "w2apk", "buildapk", "apkweb"],
     category: "tools",
     description: "Ubah website jadi aplikasi Android (APK) via RFWeb2APK",
     usage: ".web2apk <nama>|<package>|<url>",

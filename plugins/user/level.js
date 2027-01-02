@@ -20,7 +20,7 @@ import {
 
 const pluginConfig = {
   name: "level",
-  alias: ["lvl", "ceklevel", "rank", "pangkat"],
+  alias: ["lvl", "level-ceklevel", "rank", "pangkat"],
   category: "user",
   description: "Cek detail level, pangkat Astral, bintang, dan progres EXP",
   usage: ".level [@user]",

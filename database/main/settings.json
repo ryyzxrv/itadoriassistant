@@ -1,7 +1,7 @@
 {
   "selfMode": false,
   "menuVariant": 2,
-  "_lastEnergiDefault": 99999,
+  "_lastEnergiDefault": 100,
   "_lastEnergiPremium": 99999999,
   "contacts": {
     "6289677587355@s.whatsapp.net": {
@@ -1611,5 +1611,6 @@
     }
   },
   "commandUiVariant": 2,
-  "defaultLimit": 100
+  "defaultLimit": 100,
+  "dailyLimit": 10
 }

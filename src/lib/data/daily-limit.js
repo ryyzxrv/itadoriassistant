@@ -10,6 +10,16 @@ import { resolveAnyLidToJid } from "../core/lid.js";
 
 export const DAILY_FEATURE_LIMIT = 10;
 const DAILY_LIMIT_STORE_KEY = "dailyFeatureLimits";
+const DAILY_LIMIT_SETTING_KEY = "dailyLimit";
+
+// Limit harian dibaca dari database (settings.dailyLimit), fallback ke 10.
+export function getDailyFeatureLimit(db) {
+  try {
+    const value = Number(db?.setting?.(DAILY_LIMIT_SETTING_KEY));
+    if (Number.isSafeInteger(value) && value > 0) return value;
+  } catch {}
+  return DAILY_FEATURE_LIMIT;
+}
 
 // Command informasi penting tetap bisa dipakai untuk melihat pemakaian/akses bot.
 const DAILY_LIMIT_EXEMPT_COMMANDS = new Set([
@@ -47,6 +57,18 @@ function readStore(db) {
   return store && typeof store === "object" && !Array.isArray(store) ? store : {};
 }
 
+// Tulis langsung ke database supaya pemakaian tidak hilang saat bot restart.
+function persistSettings(db) {
+  try {
+    if (typeof db?.persist === "function") return db.persist("settings");
+    if (typeof db?.flushAll === "function") {
+      db.flushAll();
+      return true;
+    }
+  } catch {}
+  return false;
+}
+
 export function getDailyFeatureStatus(db, jid, participants = []) {
   const identity = getIdentity(jid, participants);
   const store = readStore(db);
@@ -58,12 +80,13 @@ export function getDailyFeatureStatus(db, jid, participants = []) {
     ? Math.max(0, Math.floor(Number(previous.used) || 0))
     : 0;
 
+  const limit = getDailyFeatureLimit(db);
   return {
     identity,
     date,
     used,
-    limit: DAILY_FEATURE_LIMIT,
-    remaining: Math.max(0, DAILY_FEATURE_LIMIT - used),
+    limit,
+    remaining: Math.max(0, limit - used),
     unlimited: previous.unlimited === true,
     unlimitedAt: previous.unlimitedAt || null,
   };
@@ -83,11 +106,12 @@ export function consumeDailyFeature(db, jid, participants = []) {
     used: status.used + 1,
   };
   db.setting(DAILY_LIMIT_STORE_KEY, store);
+  persistSettings(db);
 
   return {
     ...status,
     used: status.used + 1,
-    remaining: Math.max(0, DAILY_FEATURE_LIMIT - status.used - 1),
+    remaining: Math.max(0, status.limit - status.used - 1),
     allowed: true,
   };
 }
@@ -106,5 +130,6 @@ export function enableUnlimitedDailyFeature(db, jid, participants = []) {
     unlimitedAt: previous.unlimitedAt || new Date().toISOString(),
   };
   db.setting(DAILY_LIMIT_STORE_KEY, store);
+  persistSettings(db);
   return { ...status, unlimited: true };
 }

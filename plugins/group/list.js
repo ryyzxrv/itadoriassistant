@@ -8,7 +8,7 @@ import {
 
 const pluginConfig = {
   name: "grouplist",
-  alias: ["listgrup", "listgroup"],
+  alias: ["listgrup", "grouplist-listgroup"],
   category: "group",
   description: "Tampilkan daftar list grup atau isi salah satu list",
   usage: ".grouplist [nama]",

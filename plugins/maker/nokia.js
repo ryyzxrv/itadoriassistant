@@ -14,7 +14,7 @@ const te = ItadoriRuntime.te;
 
   const pluginConfig = {
     name: "nokia",
-    alias: ["nokia"],
+    alias: [],
     category: "maker",
     description: "Buat meme nokia",
     usage: ".nokia <nama> | <pesan>",

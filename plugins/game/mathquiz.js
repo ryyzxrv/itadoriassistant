@@ -10,7 +10,7 @@ import { getActiveGame, setActiveGame } from "../../src/lib/features/Itadori-gam
 
 const pluginConfig = {
   name: "mathquiz",
-  alias: ["hitungcepat", "math"],
+  alias: ["mathquiz-hitungcepat", "math"],
   category: "game",
   description: "Duel hitung cepat matematika (easy / medium / hard)",
   usage: ".mathquiz [easy|medium|hard]",

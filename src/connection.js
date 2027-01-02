@@ -654,6 +654,12 @@ async function startConnection(options = {}) {
       } catch (e) {
         colors.logger.debug("autobio", "skipped: " + e.message);
       }
+      try {
+        const { initGitUpdate } = await import("./lib/system/git-update.js");
+        initGitUpdate(sock);
+      } catch (e) {
+        colors.logger.debug("gitupdate", "skipped: " + e.message);
+      }
       hasConnectedOnce = true;
       }
     }

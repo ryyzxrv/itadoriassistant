@@ -4,7 +4,7 @@
  */
 const pluginConfig = {
   name: "urlencode",
-  alias: ["enc"],
+  alias: ["urlencode-enc"],
   category: "tools",
   description: "Encode URL",
   usage: ".urlencode <teks>",

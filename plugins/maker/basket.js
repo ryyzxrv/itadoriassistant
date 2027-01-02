@@ -14,7 +14,7 @@ const te = ItadoriRuntime.te;
 
   const pluginConfig = {
     name: "basket",
-    alias: ["basket"],
+    alias: [],
     category: "maker",
     description: "Buat gambar basket dengan nama custom",
     usage: ".basket <nama>",

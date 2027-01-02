@@ -90,7 +90,7 @@ async function removeBg(imgPath) {
 }
 
 const pluginConfig = {
-    name: 'removebg',
+    name: 'removebg2',
     alias: ['rbg', 'hapusbg', 'rmbg'],
     category: 'tools',
     description: 'Hapus background gambar secara otomatis menggunakan AI',

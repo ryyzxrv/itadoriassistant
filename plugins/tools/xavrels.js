@@ -1,6 +1,6 @@
 const pluginConfig = {
     name: 'xavrels',
-    alias: ['xav', 'xtools'],
+    alias: ['xav', 'xavrels-xtools'],
     category: 'tools',
     description: 'Scrape semua tool dari XAVRELS MULTITOOLS',
     usage: '.xavrels',

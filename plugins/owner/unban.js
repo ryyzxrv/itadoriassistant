@@ -12,7 +12,7 @@ import { isLid, lidToJid } from '../../src/lib/core/lid.js'
 
 const pluginConfig = {
     name: 'unban',
-    alias: ['delban', 'unblock'],
+    alias: ['delban', 'unban-unblock'],
     category: 'owner',
     description: 'Menghapus user dari daftar banned',
     usage: '.unban <nomor/@tag>',

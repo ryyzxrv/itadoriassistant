@@ -13,7 +13,7 @@ const SOURCE = "https://tiktok.com/";
 
 const pluginConfig = {
 	name: "presetam",
-	alias: ["findpreset", "amfinder", "presettiktok", "cariam"],
+	alias: ["findpreset", "presetam-amfinder", "presettiktok", "cariam"],
 	category: "tools",
 	description: "Cari link preset Alight Motion dari caption & komentar video TikTok",
 	usage: ".presetam <url_tiktok>",

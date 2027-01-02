@@ -15,7 +15,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'public',
-    alias: ['publicmode', 'open'],
+    alias: ['publicmode', 'public-open'],
     category: 'owner',
     description: 'Mengaktifkan mode public (semua user bisa akses)',
     usage: '.public',

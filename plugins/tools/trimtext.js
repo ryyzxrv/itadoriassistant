@@ -4,7 +4,7 @@
  */
 const pluginConfig = {
   name: "trimtext",
-  alias: ["trim"],
+  alias: ["trimtext-trim"],
   category: "tools",
   description: "Hapus spasi berlebih di awal/akhir teks",
   usage: ".trimtext <teks>",

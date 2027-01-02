@@ -12,7 +12,7 @@ const reactTo = ItadoriRuntime.reactTo;
 
 const pluginConfig = {
     name: "webtoapk",
-    alias: ["web2apk"],
+    alias: [],
     category: "tools",
     description: "Fitur tools webtoapk",
     usage: ".webtoapk",

@@ -320,7 +320,7 @@ const createItadoriFeature = (module, exports, require) => {
 
         module.exports = {
           name: 'tanggal',
-          alias: ['kalender', 'calendar', 'date', 'hitunghari'],
+          alias: ['tanggal-kalender', 'calendar', 'date', 'hitunghari'],
           category: 'search',
           cmds: ['tanggal', 'hitunghari'],
           desc: 'Kalender bergambar, libur nasional, hitung hari, umur (Chrona)',
@@ -375,7 +375,7 @@ const createItadoriFeature = (module, exports, require) => {
 
 const pluginConfig = {
     name: "tanggal",
-    alias: ["calendar", "date", "hitunghari", "kalender"],
+    alias: ["calendar", "date", "hitunghari"],
     category: "search",
     description: "tanggal",
     usage: ".tanggal",

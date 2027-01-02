@@ -59,7 +59,7 @@ function resolvePlaceholders(
 }
 const pluginConfig = {
   name: "goodbye",
-  alias: ["bye", "leave"],
+  alias: ["goodbye-bye", "goodbye-leave"],
   category: "group",
   description: "Mengatur goodbye message untuk grup",
   usage: ".goodbye <on/off>",

@@ -10,7 +10,7 @@ const EMAIL_DOMAIN = 'akunlama.com';
 
 const pluginConfig = {
     name: 'akunlama',
-    alias: ['tempmail', 'aklama'],
+    alias: ['akunlama-tempmail', 'aklama'],
     category: 'tools',
     description: 'Membuat dan mengecek email sementara dari akunlama.com',
     usage: '.akunlama <email|inbox|read> [args]',

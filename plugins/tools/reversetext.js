@@ -4,7 +4,7 @@
  */
 const pluginConfig = {
   name: "reversetext",
-  alias: ["rev","balikteks"],
+  alias: ["rev", "reversetext-balikteks"],
   category: "tools",
   description: "Balik urutan teks",
   usage: ".reversetext <teks>",

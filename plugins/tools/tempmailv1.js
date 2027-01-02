@@ -12,7 +12,7 @@ const activeMails = new Map();
 
 const pluginConfig = {
     name: 'tempmailv1',
-    alias: ['tempmail', 'cekmail', 'pesanmail', 'temp-mail'],
+    alias: ['tempmailv1-tempmail', 'tempmailv1-cekmail', 'tempmailv1-pesanmail', 'temp-mail'],
     category: 'tools',
     description: 'Membuat email sementara dan otomatis mengekstrak link verifikasi dari pesan masuk.',
     usage: '.tempmailv1 | .cekmail <email>',

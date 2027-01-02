@@ -33,7 +33,7 @@ const CAPABILITIES = [34, 58, 29, 1, 67, 60, 55, 8];
 
 const pluginConfig = {
   name: ["richaudio", "audiorich", "podcastmsg"],
-  alias: ["richaudio", "audiorich", "podcastmsg"],
+  alias: [],
   category: "tools",
   description: "Mengirimkan audio dalam kartu pemutar podcast interaktif (Rich Audio Player)",
   usage: ".audiorich <judul> | [artis] (reply audio atau sertakan URL MP3)",

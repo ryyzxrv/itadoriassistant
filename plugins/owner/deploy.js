@@ -4,7 +4,7 @@ import config from "../../config.js";
 const MAX_HTML_BYTES = 1_000_000;
 const pluginConfig = {
   name: "deploy",
-  alias: ["vercel"],
+  alias: ["deploy-vercel"],
   category: "owner",
   description: "Deploy HTML statis ke Vercel",
   usage: ".deploy <nama-website> (reply HTML atau file .html)",

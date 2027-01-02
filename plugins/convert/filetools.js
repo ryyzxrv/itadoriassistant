@@ -16,7 +16,7 @@ import archiver from 'archiver'
 
 const pluginConfig = {
     name: "cekfile",
-    alias: ["rename", "unzip", "csv2json", "json2csv", "todoc"],
+    alias: ["rename", "unzip", "csv2json", "json2csv", "cekfile-todoc"],
     category: "convert",
     description: "cekfile",
     usage: ".cekfile",

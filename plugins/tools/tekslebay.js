@@ -8,7 +8,7 @@
 
 const pluginConfig = {
   name: "tekslebay",
-  alias: ["mocktext"],
+  alias: ["tekslebay-mocktext"],
   category: "tools",
   description: "Ubah teks menjadi gaya huruf besar-kecil bergantian (sPoNgEbOb)",
   usage: ".tekslebay <teks>",

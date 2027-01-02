@@ -10,7 +10,7 @@ import config from '../../config.js'
 
 const pluginConfig = {
     name: "removebg",
-    alias: ["nobg", "hapusbg"],
+    alias: ["nobg", "removebg-hapusbg"],
     category: "convert",
     description: "Fitur convert removebg",
     usage: ".removebg",

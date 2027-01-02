@@ -35,7 +35,7 @@ const {
 
 const pluginConfig = {
   name: "sticker2",
-  alias: ["s2", "stiker2", "sa", "audiosticker", "stikeraudio", "audiostiker"],
+  alias: ["s2", "stiker2", "sa", "sticker2-audiosticker", "stikeraudio", "audiostiker"],
   category: "sticker",
   description:
     "Stiker bersuara (audio sticker): video, foto/stiker + audio/VN (sesi 60 detik), atau link, maks 60 detik",

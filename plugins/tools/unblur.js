@@ -2,7 +2,7 @@ import axios from 'axios'
 
 const pluginConfig = {
     name: 'unblur',
-    alias: ['hd', 'enhance'],
+    alias: [],
     category: 'tools',
     description: 'Pertajam dan unblur gambar',
     usage: '.unblur <url|reply gambar> [2K|4K] [0|1]',

@@ -14,7 +14,7 @@ const te = ItadoriRuntime.te;
 
   const pluginConfig = {
     name: "mvp",
-    alias: ["sertifikatmvp", "mvp"],
+    alias: ["sertifikatmvp"],
     category: "maker",
     description: "Buat sertifikat MVP",
     usage: ".mvp <nama>",

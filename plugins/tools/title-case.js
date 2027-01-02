@@ -4,7 +4,7 @@
  */
 const pluginConfig = {
   name: "title-case",
-  alias: ['titlecase'],
+  alias: ['title-case-titlecase'],
   category: "tools",
   description: "Ubah teks jadi Title Case",
   usage: ".title-case halo dunia",

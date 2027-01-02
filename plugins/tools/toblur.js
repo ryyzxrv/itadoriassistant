@@ -2,7 +2,7 @@ import axios from 'axios'
 
 const pluginConfig = {
     name: 'toblur',
-    alias: ['blur'],
+    alias: ['toblur-blur'],
     category: 'tools',
     description: 'Beri efek blur pada gambar',
     usage: '.toblur <url|reply gambar> [type] [radius]',

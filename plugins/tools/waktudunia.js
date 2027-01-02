@@ -8,7 +8,7 @@
 
 const pluginConfig = {
   name: "waktudunia",
-  alias: ["worldclock"],
+  alias: ["waktudunia-worldclock"],
   category: "tools",
   description: "Cek jam real-time WIB, WITA, WIT, Tokyo, Seoul, London, New York",
   usage: ".waktudunia",

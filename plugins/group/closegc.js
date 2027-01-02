@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
   name: "closegc",
-  alias: ["tutup", "closegroup", "tutupgroup"],
+  alias: [],
   category: "group",
   description: "Menutup grup agar hanya admin yang bisa chat",
   usage: ".closegc",

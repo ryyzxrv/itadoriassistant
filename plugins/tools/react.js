@@ -9,7 +9,7 @@ import axios from 'axios'
 
 const pluginConfig = {
     name: 'react',
-    alias: ['rc', 'reactch'],
+    alias: ['rc', 'react-reactch'],
     category: 'tools',
     description: 'Mengirim reaction otomatis ke WhatsApp Channel',
     usage: '.react <link> <emoji>',

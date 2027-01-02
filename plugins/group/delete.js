@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: 'delete',
-    alias: ['del', 'hapus', 'd'],
+    alias: ['del', 'hapus', 'delete-d'],
     category: 'group',
     description: 'Hapus pesan dengan reply',
     usage: '.delete (reply pesan)',

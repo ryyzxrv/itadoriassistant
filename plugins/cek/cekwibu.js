@@ -10,7 +10,7 @@ import { runCekAnimation } from '../../src/lib/system/cek-engine.js'
 
 const pluginConfig = {
   name: 'cekwibu',
-  alias: ['weeb', 'wibu'],
+  alias: ['weeb', 'cekwibu-wibu'],
   category: 'cek',
   description: 'Cek tingkat kewibuan (radar hiburan interaktif)',
   usage: '.cekwibu [@user / reply / nama]',

@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
     name: "kwitansi",
-    alias: ["invoice", "suratizin", "suratlamaran", "cv"],
+    alias: ["kwitansi-invoice", "suratizin", "suratlamaran", "cv"],
     category: "convert",
     description: "kwitansi",
     usage: ".kwitansi",

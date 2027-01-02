@@ -2,7 +2,7 @@ import axios from 'axios'
 import te from '../../src/lib/data/data-error.js'
 const pluginConfig = {
     name: 'txt2qr',
-    alias: ['texttoqr', 'qrcode', 'qrcreate'],
+    alias: ['texttoqr', 'txt2qr-qrcode', 'qrcreate'],
     category: 'tools',
     description: 'Generate QR code dari teks',
     usage: '.txt2qr <text>',

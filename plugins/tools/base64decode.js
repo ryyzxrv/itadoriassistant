@@ -4,7 +4,7 @@
  */
 const pluginConfig = {
   name: "base64decode",
-  alias: ["b64dec"],
+  alias: ["base64decode-b64dec"],
   category: "tools",
   description: "Decode base64 ke teks",
   usage: ".base64decode <teks>",

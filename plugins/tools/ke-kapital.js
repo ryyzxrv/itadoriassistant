@@ -4,7 +4,7 @@
  */
 const pluginConfig = {
   name: "ke-kapital",
-  alias: ['uppercase', 'kapital'],
+  alias: ['ke-kapital-uppercase', 'kapital'],
   category: "tools",
   description: "Ubah teks jadi KAPITAL",
   usage: ".ke-kapital halo",

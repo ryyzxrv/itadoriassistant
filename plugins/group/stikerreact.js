@@ -1,6 +1,6 @@
 const pluginConfig = {
   name: "stikerreact",
-  alias: ["stickerreact"],
+  alias: ["stikerreact-stickerreact"],
   category: "group",
   description: "Atur auto-react stiker dari koleksi SRT",
   usage: ".stikerreact [on|off|global on|off|sprem on|off]",

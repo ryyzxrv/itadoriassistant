@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
   name: 'cekjodoh',
-  alias: ['jodoh', 'match'],
+  alias: ['cekjodoh-jodoh', 'cekjodoh-match'],
   category: 'cek',
   description: 'Cek kecocokan jodoh & ramalan rumah tangga kocak',
   usage: '.cekjodoh <nama1> & <nama2> / @tag1 @tag2',

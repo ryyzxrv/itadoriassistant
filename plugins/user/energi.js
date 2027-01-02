@@ -52,13 +52,19 @@ async function handler(m, { sock }) {
     const dbToggle = db.setting('energi')
     const energiEnabled = dbToggle !== undefined ? dbToggle : (config.energi?.enabled !== false)
 
+    const storedEnergi = user?.energi
     let finalEnergi
     if (!energiEnabled || isOwner) {
+        // Owner selalu unlimited.
         finalEnergi = -1
-    } else if (user.isPremium) {
-        finalEnergi = user.energi ?? config.energi?.premium ?? 100
+    } else if (storedEnergi === -1) {
+        finalEnergi = -1
+    } else if (storedEnergi !== undefined && storedEnergi !== null) {
+        finalEnergi = storedEnergi
+    } else if (user?.isPremium) {
+        finalEnergi = config.energi?.premium ?? 100
     } else {
-        finalEnergi = user.energi ?? config.energi?.default ?? 25
+        finalEnergi = db.getDefaultLimit?.() ?? config.energi?.default ?? 25
     }
 
     const isUnlimited = finalEnergi === -1
@@ -75,7 +81,7 @@ async function handler(m, { sock }) {
 
 text += `*〔 👤 User 〕* ${targetName}\n`
 text += `*〔 ⚡ Energi 〕* ${energiDisplay}\n`
-text += `*〔 📊 Limit Harian 〕* ${dailyStatus.unlimited ? 'UNLIMITED (permanen)' : `${dailyStatus.used}/${dailyStatus.limit} dipakai · sisa ${dailyStatus.remaining}`}\n`
+text += `*〔 📊 Limit Harian 〕* ${(dailyStatus.unlimited || isOwner) ? 'UNLIMITED' : `${dailyStatus.used}/${dailyStatus.limit} dipakai · sisa ${dailyStatus.remaining}`}\n`
 text += `*〔 💎 Status 〕* ${userStatus}\n\n`
     
     if (!energiEnabled) {
@@ -87,6 +93,8 @@ text += `*〔 💎 Status 〕* ${userStatus}\n\n`
     }
     if (dailyStatus.unlimited) {
         text += `\n✨ Limit fitur harian unlimited aktif permanen.`
+    } else if (isOwner) {
+        text += `\n✨ Owner bebas limit harian.`
     }
     
     await m.reply(text)
