@@ -146,6 +146,19 @@ const config = {
     },
   },
   backup: { enabled: false, intervalHours: 24, retainDays: 7 },
+
+  // Auto update bot dari repo git. Kalau bukan repo git, pakai zip GitHub
+  // lewat replacebot (config.js, database, storage, node_modules aman).
+  gitUpdate: {
+    enabled: true, // false = matikan total
+    auto: true, // true = otomatis ambil update saat terdeteksi
+    remote: "origin",
+    branch: "main",
+    intervalMinutes: 30, // jeda cek update (menit)
+    checkOnStart: true, // cek sekali setelah bot tersambung
+    restart: true, // restart otomatis lewat start.js setelah update
+    repoUrl: "https://github.com/ryyzxrv/itadoriassistant",
+  },
   scheduler: { resetHour: 0, resetMinute: 0 },
   errorTemplate: `waduhh Kayaknya command \`{prefix}{command}\` lagi ada kendala`,
 
