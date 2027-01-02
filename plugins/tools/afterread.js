@@ -18,7 +18,7 @@ import { generateWAMessageFromContent } from "@rexxhayanasidev/elaina-baileys";
 
 const pluginConfig = {
   name: "afterread",
-  alias: ["vo", "sekilas", "afterreadmsg"],
+  alias: ["afterread-vo", "sekilas", "afterreadmsg"],
   category: "tools",
   description: "Kirim pesan yang hilang X detik setelah dibaca (durasi bebas, bisa 2 detik)",
   usage: ".afterread <detik> <teks> | .afterread chat <detik> | .afterread off",

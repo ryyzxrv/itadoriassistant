@@ -12,7 +12,7 @@ import config from '../../config.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
   name: "autobackup",
-  alias: ["backup", "ab"],
+  alias: ["autobackup-backup", "ab"],
   category: "owner",
   description: "Kelola sistem auto backup",
   usage: ".autobackup <on/off/status/now> [interval]",

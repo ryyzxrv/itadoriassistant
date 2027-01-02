@@ -3,7 +3,7 @@ import * as cheerio from 'cheerio'
 
 const pluginConfig = {
     name: 'getlinkbio',
-    alias: ['lb', 'linkbio'],
+    alias: ['linkinbio', 'linkbio'],
     category: 'tools',
     description: 'Mengambil semua link dari halaman Linkbio.co',
     usage: '.linkbio <url_linkbio>',

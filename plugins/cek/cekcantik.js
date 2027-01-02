@@ -10,7 +10,7 @@ import { runCekAnimation } from '../../src/lib/system/cek-engine.js'
 
 const pluginConfig = {
   name: 'cekcantik',
-  alias: ['cantik'],
+  alias: ['cekcantik-cantik'],
   category: 'cek',
   description: 'Cek tingkat kecantikan (radar hiburan interaktif)',
   usage: '.cekcantik [@user / reply / nama]',

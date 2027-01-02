@@ -9,7 +9,7 @@
 
 const pluginConfig = {
   name: "proses",
-  alias: ["p"],
+  alias: ["diproses"],
   category: "store",
   description: "Kirim status transaksi sedang diproses (reply pesan buyer)",
   usage: ".proses [catatan]",

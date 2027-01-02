@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
   name: "setcooldown",
-  alias: ["setcoldown", "setcd", "cooldown", "coldown"],
+  alias: ["setcoldown", "setcd", "setcooldown-cooldown", "coldown"],
   category: "owner",
   description: "Atur durasi & aktif/nonaktifkan global cooldown per-user",
   usage: ".setcoldown <detik> | .cooldown <on/off>",

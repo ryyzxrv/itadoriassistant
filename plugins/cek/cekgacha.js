@@ -10,7 +10,7 @@ import { runCekAnimation } from '../../src/lib/system/cek-engine.js'
 
 const pluginConfig = {
   name: 'cekgacha',
-  alias: ['luck', 'gacha'],
+  alias: ['luck', 'cekgacha-gacha'],
   category: 'cek',
   description: 'Cek tingkat hoki gacha (radar hiburan interaktif)',
   usage: '.cekgacha [@user / reply / nama]',

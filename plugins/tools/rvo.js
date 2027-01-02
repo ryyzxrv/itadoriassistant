@@ -23,7 +23,7 @@ const {
 
 const pluginConfig = {
   name: "rvo",
-  alias: ["readvo", "vo", "dwm", "readviewonce", "cantik", "ganteng", "👀"],
+  alias: ["readvo", "vo", "dwm", "readviewonce", "rvo-cantik", "rvo-ganteng", "👀"],
   category: "tools",
   description: "Buka pesan media/teks sekali lihat (View Once) foto, video, VN, stiker, atau dokumen",
   usage: ".rvo (reply pesan sekali lihat)",

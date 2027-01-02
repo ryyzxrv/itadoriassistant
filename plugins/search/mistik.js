@@ -15,7 +15,7 @@ const createItadoriFeature = (module, exports, require) => {
         const D = require('daily'), NU = require('npcutil'), P = require('profiledb')
         module.exports = {
           name: 'weton',
-          alias: ['zodiak', 'bintang', 'shio'],
+          alias: ['zodiak', 'weton-bintang', 'shio'],
           category: 'search',
           cmds: ['weton', 'zodiak', 'shio'],
           desc: 'Weton, zodiak, dan shio dari tanggal lahir (Madam Zora)',
@@ -195,7 +195,7 @@ const libs = {
 
 const pluginConfig = {
     name: "weton",
-    alias: ["bintang", "shio", "zodiak"],
+    alias: ["shio", "zodiak"],
     category: "search",
     description: "weton",
     usage: ".weton",

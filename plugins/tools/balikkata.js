@@ -4,7 +4,7 @@
  */
 const pluginConfig = {
   name: "balikkata",
-  alias: ['reverseword'],
+  alias: ['balikkata-reverseword'],
   category: "tools",
   description: "Balik kata per huruf",
   usage: ".balikkata halo",

@@ -9,7 +9,7 @@
 
 const pluginConfig = {
   name: "hitungcicilan",
-  alias: ["cicilan"],
+  alias: ["hitungcicilan-cicilan"],
   category: "store",
   description: "Simulasi cicilan bulanan dengan bunga flat",
   usage: ".hitungcicilan <pinjaman> <tenor_bulan> <bunga_tahunan%>",

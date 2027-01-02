@@ -10,7 +10,7 @@ import { ItadoriRuntime } from '../../src/lib/system/bridge.js'
 
 const pluginConfig = {
     name: "reward",
-    alias: ["harian", "daily", "claim", "mingguan", "weekly", "monthly", "bulanan"],
+    alias: ["reward-harian", "reward-daily", "reward-claim", "mingguan", "weekly", "monthly", "bulanan"],
     category: "rpg",
     description: "Fitur RPG reward",
     usage: ".reward",

@@ -11,7 +11,7 @@ import fetch from 'node-fetch'
 
 const pluginConfig = {
     name: "rch",
-    alias: ["reactch"],
+    alias: ["rch-reactch"],
     category: "channel",
     description: "rch <url pesan channel> <emoji>",
     usage: ".rch <url pesan channel> <emoji>",

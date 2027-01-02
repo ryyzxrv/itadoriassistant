@@ -13,7 +13,7 @@ const te = ItadoriRuntime.te;
 
   const pluginConfig = {
     name: "p302",
-    alias: ["p302"],
+    alias: [],
     category: "maker",
     description: "Buat logo 3D metal (p302)",
     usage: ".p302 <teks>",

@@ -8,7 +8,7 @@ const REQ_TIMEOUT = 45000
 
 const pluginConfig = {
     name: 'vlink',
-    alias: ['veriflink', 'verifylink', 'verifikasi'],
+    alias: ['veriflink', 'verifylink', 'vlink-verifikasi'],
     category: 'tools',
     description: 'Kirim & verifikasi magic link email (API am.noxxyrorr.biz.id)',
     usage: '.vlink kirim <email>  ATAU  .vlink verif <email> | <cookie> | <magiclink> | <orderid>',

@@ -4,7 +4,7 @@
  */
 const pluginConfig = {
   name: "hitung-faktorial",
-  alias: ["faktorial"],
+  alias: ["hitung-faktorial-faktorial"],
   category: "tools",
   description: "Hitung faktorial",
   usage: ".hitung-faktorial",

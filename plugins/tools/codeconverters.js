@@ -1,12 +1,12 @@
-const COMMANDS = ["casetoplugin", "cjstoesm", "esmtocjs", "plugintocase"];
+const COMMANDS = ["casetoplugin", "plugintocase"];
 
 const pluginConfig = {
   name: COMMANDS,
-  alias: ["case2plugin", "caseconvert", "cjs2esm", "cjsconvert", "esm2cjs", "esmconvert", "plugin2case", "pluginconvert"],
+  alias: ["case2plugin", "caseconvert", "plugin2case", "pluginconvert"],
   category: "tools",
   description: "Konversi kode switch-case, plugin, CommonJS, dan ESM",
-  usage: ".casetoplugin | .cjstoesm | .esmtocjs | .plugintocase",
-  example: ".cjstoesm (reply kode CommonJS)",
+  usage: ".casetoplugin | .plugintocase",
+  example: ".casetoplugin (reply kode switch-case)",
   cooldown: 5,
   energi: 0,
   isEnabled: true,

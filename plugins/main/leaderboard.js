@@ -16,11 +16,7 @@ import { renderTop10, getUserAvatar, fmtInt, fmtMoney, fmtCompact } from '../../
 // dan 'rank' dilepas ke plugin user/level.
 const pluginConfig = {
     name: 'leaderboard',
-    alias: [
-        'lb', 'top', 'ranking', 'topglobal',
-        'topmoney', 'topkoin', 'topuang', 'topduit', 'richest', 'sultan',
-        'topexp', 'toplimit', 'topenergi', 'topenergy'
-    ],
+    alias: ['lb', 'leaderboard-top', 'ranking', 'topglobal', 'leaderboard-topmoney', 'topkoin', 'topuang', 'topduit', 'richest', 'leaderboard-sultan', 'leaderboard-topexp', 'leaderboard-toplimit', 'topenergi', 'topenergy'],
     category: 'main',
     description: 'Leaderboard global 10 besar (uang, exp, energi) dalam bentuk gambar',
     usage: '.leaderboard [uang|exp|energi]',

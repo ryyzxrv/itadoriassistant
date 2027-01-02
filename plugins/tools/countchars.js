@@ -4,7 +4,7 @@
  */
 const pluginConfig = {
   name: "countchars",
-  alias: ["hitungkarakter","charcount"],
+  alias: ["hitungkarakter", "countchars-charcount"],
   category: "tools",
   description: "Hitung jumlah karakter teks",
   usage: ".countchars <teks>",

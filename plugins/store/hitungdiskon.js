@@ -9,7 +9,7 @@
 
 const pluginConfig = {
   name: "hitungdiskon",
-  alias: ["diskon"],
+  alias: ["hitungdiskon-diskon"],
   category: "store",
   description: "Hitung harga akhir setelah diskon (mendukung diskon bertingkat)",
   usage: ".hitungdiskon <harga> <diskon1%> [diskon2%]",

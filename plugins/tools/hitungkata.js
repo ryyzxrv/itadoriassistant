@@ -8,7 +8,7 @@
 
 const pluginConfig = {
   name: "hitungkata",
-  alias: ["wordcount"],
+  alias: ["hitungkata-wordcount"],
   category: "tools",
   description: "Hitung jumlah kata, karakter, baris, dan estimasi waktu baca",
   usage: ".hitungkata <teks>",

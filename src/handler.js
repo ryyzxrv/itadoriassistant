@@ -84,7 +84,6 @@ import { handleTikTokTagCheck } from "./lib/features/tiktok-tag.js";
 import { handleSiderActivity } from "./lib/features/sider-activity.js";
 import { RateLimiterMemory } from "rate-limiter-flexible";
 import {
-  DAILY_FEATURE_LIMIT,
   consumeDailyFeature,
   getDailyFeatureStatus,
   isDailyLimitExemptCommand,
@@ -195,7 +194,7 @@ async function enforceDailyFeatureLimit(m, db) {
 
   await m.reply(
     `🚫 *LIMIT HARIAN HABIS*\n\n` +
-      `Kamu sudah menggunakan *${DAILY_FEATURE_LIMIT}/${DAILY_FEATURE_LIMIT}* fitur hari ini.\n` +
+      `Kamu sudah menggunakan *${status.used}/${status.limit}* fitur hari ini.\n` +
       `Fitur bisa digunakan lagi besok mulai pukul *00.00 WIB*.\n\n` +
       `> Cek pemakaian dengan: \`${m.prefix}limit\``,
   );
@@ -208,7 +207,9 @@ function consumeDailyFeatureIfNeeded(m, db) {
     m.sender,
     getDailyLimitParticipants(m),
   );
-  if (dailyLimitBypass(m, status)) return status;
+  // Owner/partner tetap tidak diblokir limit harian, tapi pemakaiannya
+  // tetap dicatat supaya statistik limit di database akurat.
+  if (isDailyLimitExemptCommand(m?.command) || status.unlimited) return status;
   return consumeDailyFeature(db, m.sender, getDailyLimitParticipants(m));
 }
 
@@ -2064,22 +2065,20 @@ async function messageHandler(msg, sock, options = {}) {
     if (energiEnabled && pluginEnergiCost > 0 && user?.energi !== -1 && !dailyFeatureStatus.unlimited) {
       const ownerEnergi = config.energi?.owner ?? -1;
       const premiumEnergi = config.energi?.premium ?? -1;
-      const defaultEnergi = config.energi?.default ?? 0;
+      const defaultEnergi = db.getDefaultLimit?.() ?? config.energi?.default ?? 0;
+      const isUnlimitedRole =
+        ((m.isOwner || m.isPartner) && ownerEnergi === -1) ||
+        (m.isPremium && premiumEnergi === -1);
+      const currentEnergi =
+        user?.energi ??
+        (m.isOwner || m.isPartner
+          ? ownerEnergi
+          : m.isPremium
+            ? premiumEnergi
+            : defaultEnergi);
 
-      let currentEnergi;
-      if (
-        (m.isOwner || m.isPartner) &&
-        (ownerEnergi === -1 || user?.energi === -1)
-      ) {
-      } else if (m.isPremium && (premiumEnergi === -1 || user?.energi === -1)) {
-      } else {
-        currentEnergi =
-          user?.energi ??
-          (m.isOwner || m.isPartner
-            ? ownerEnergi
-            : m.isPremium
-              ? premiumEnergi
-              : defaultEnergi);
+      // Owner (dan role yang di-set unlimited di config) tidak dipotong limit.
+      if (!isUnlimitedRole && currentEnergi !== -1) {
         if (currentEnergi < pluginEnergiCost) {
           await m.reply(config.messages?.energiExceeded || "⚡ Energi habis!");
           return;

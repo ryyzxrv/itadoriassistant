@@ -4,7 +4,7 @@
  */
 const pluginConfig = {
   name: "acakpin",
-  alias: ["pinrandom", "pin"],
+  alias: ["acakpin-pinrandom", "acakpin-pin"],
   category: "tools",
   description: "Acak angka PIN 6 digit",
   usage: ".acakpin",

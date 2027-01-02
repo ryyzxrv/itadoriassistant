@@ -4,7 +4,7 @@
  */
 const pluginConfig = {
   name: "capitalizewords",
-  alias: ["kapital"],
+  alias: ["capitalizewords-kapital"],
   category: "tools",
   description: "Kapital huruf pertama seluruh teks",
   usage: ".capitalizewords <teks>",

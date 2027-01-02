@@ -18,7 +18,7 @@ const FFMPEG = ffmpegInstaller?.path || "ffmpeg";
 
 const pluginConfig = {
   name: "kompres",
-  alias: ["compress", "compressimg", "compressvid"],
+  alias: ["kompres-compress", "compressimg", "kompres-compressvid"],
   category: "tools",
   description: "Kompres ukuran foto atau video biar ringan dikirim (100% lokal)",
   usage: ".kompres [target_kb untuk foto] (reply/kirim foto atau video)",

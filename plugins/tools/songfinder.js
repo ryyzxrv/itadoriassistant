@@ -18,7 +18,7 @@ const AUDD_TOKEN = 'test';
 
 const pluginConfig = {
   name: 'songfinder',
-  alias: ['whatmusic', 'laguapa', 'deteksong'],
+  alias: ['songfinder-whatmusic', 'laguapa', 'deteksong'],
   category: 'tools',
   description: 'Deteksi judul lagu dari audio/video yang dikirim atau di-reply',
   usage: '.songfinder (kirim/reply audio/video)',

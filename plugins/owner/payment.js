@@ -11,7 +11,7 @@ import { getDatabase } from '../../src/lib/data/database.js'
 
 const pluginConfig = {
   name: 'payment',
-  alias: ['pay', 'qris'],
+  alias: ['pay', 'payment-qris'],
   category: 'owner',
   description: 'Menampilkan info payment',
   usage: '.payment',

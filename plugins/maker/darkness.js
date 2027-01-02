@@ -14,7 +14,7 @@ const te = ItadoriRuntime.te;
 
   const pluginConfig = {
     name: "darkness",
-    alias: ["darkness", "drakness"],
+    alias: ["drakness"],
     category: "maker",
     description: "Beri efek gelap pada gambar",
     usage: ".darkness [amount]",

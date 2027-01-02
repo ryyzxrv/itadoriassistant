@@ -73,7 +73,7 @@ const te = ItadoriRuntime.te;
   }
   const pluginConfig = {
       name: 'fakebankjago',
-      alias: ['fakebankjago'],
+      alias: [],
       category: "maker",
       description: 'Membuat gambar chat iPhone style',
       usage: '.fakebankjago <text>',

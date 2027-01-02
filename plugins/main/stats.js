@@ -11,7 +11,7 @@ import te from "../../src/lib/core/error.js";
 
 const pluginConfig = {
   name: "stats",
-  alias: ["botstats", "status", "stat"],
+  alias: ["botstats", "statistik"],
   category: "main",
   description: "Menampilkan statistik bot",
   usage: ".stats",

@@ -4,7 +4,7 @@
  */
 const pluginConfig = {
   name: "ke-bawah",
-  alias: ['lowercase'],
+  alias: ['ke-bawah-lowercase'],
   category: "tools",
   description: "Ubah teks jadi lowercase",
   usage: ".ke-bawah HALO",

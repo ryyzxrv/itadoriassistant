@@ -24,15 +24,19 @@ const pluginConfig = {
     isEnabled: true
 }
 
-async function handler(m, { sock }) {
+async function handler(m) {
     const db = getDatabase()
-    const configDefault = config.limits?.default || 25
-    
+    const configDefault = config.energi?.default ?? 25
+
     db.setting('defaultLimit', null)
-    
+    db.setting('dailyLimit', null)
+    db.setting('_lastEnergiDefault', configDefault)
+    await db.save()
+
     await m.reply(
         `✅ *ʙᴇʀʜᴀsɪʟ*\n\n` +
         `> Default limit direset ke config: \`${configDefault}\`\n` +
+        `> Limit harian direset ke \`10\`\n` +
         `> User baru akan mendapat limit dari config`
     )
 }

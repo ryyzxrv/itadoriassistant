@@ -4,7 +4,7 @@
  */
 const pluginConfig = {
   name: "acaknama",
-  alias: ["randomname", "acak"],
+  alias: ["randomname", "acaknama-acak"],
   category: "tools",
   description: "Acak nama dari list",
   usage: ".acaknama budi sari andi",

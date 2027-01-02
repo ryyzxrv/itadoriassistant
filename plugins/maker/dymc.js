@@ -15,7 +15,7 @@ const te = ItadoriRuntime.te;
 
   const pluginConfig = {
     name: "dymc",
-    alias: ["dymc", "dynamiccircular"],
+    alias: ["dynamiccircular"],
     category: "maker",
     description: "Buat gambar dengan efek dynamic circular text",
     usage: ".dymc <teks>",

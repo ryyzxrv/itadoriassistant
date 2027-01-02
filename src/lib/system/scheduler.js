@@ -50,13 +50,14 @@ function startDailyLimitReset(options = {}) {
     async () => {
       try {
         const db = getDatabase();
-        const resetCount = db.resetAllEnergi(defaultLimit, -1);
+        const resetCount = db.resetAllEnergi();
         logger.success(
           "Scheduler",
-          `Daily limit reset complete! ${resetCount} users reset (regular: ${defaultLimit}, premium: ∞)`,
+          `Daily limit reset complete! ${resetCount} users reset (default: ${db.getDefaultLimit?.() ?? defaultLimit}, premium: ${config.energi?.premium ?? "-"})`,
         );
         db.incrementStat("dailyResets");
         db.setting("lastLimitReset", new Date().toISOString());
+        await db.save();
       } catch (error) {
         logger.error("Scheduler", `Daily limit reset failed: ${error.message}`);
       }

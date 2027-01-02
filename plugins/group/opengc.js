@@ -8,7 +8,7 @@
  */
 const pluginConfig = {
   name: "opengc",
-  alias: ["buka", "opengroup", "bukagroup"],
+  alias: [],
   category: "group",
   description: "Membuka grup agar semua member bisa chat",
   usage: ".opengc",

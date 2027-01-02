@@ -8,14 +8,15 @@
  */
 import config from '../../config.js'
 import { getDatabase } from '../../src/lib/data/database.js'
+import { resolveAnyLidToJid } from '../../src/lib/core/lid.js'
 import te from '../../src/lib/core/error.js'
 const pluginConfig = {
-    name: 'addenergiall',
-    alias: ['addenergianall', 'bonusenergiall'],
+    name: 'addlimitall',
+    alias: ['addenergiall', 'addenergianall', 'bonusenergiall', 'bonuslimitall', 'tambahlimitall'],
     category: 'owner',
-    description: 'Menambahkan limit/energi ke semua member grup',
-    usage: '.addenergiall <jumlah>',
-    example: '.addenergiall 50',
+    description: 'Menambahkan limit ke semua member grup',
+    usage: '.addlimitall <jumlah>',
+    example: '.addlimitall 50',
     isOwner: true,
     isPremium: false,
     isGroup: true,
@@ -25,44 +26,73 @@ const pluginConfig = {
     isEnabled: true
 }
 
-async function handler(m, { sock }) {
+async function handler(m, { sock } = {}) {
     try {
-        const amount = parseInt(m.args[0])
-        
+        const amount = parseInt(m.args?.[0])
+
         if (isNaN(amount) || amount <= 0) {
-            return m.reply(`⚠️ *ᴄᴀʀᴀ ᴘᴀᴋᴀɪ*\n\n> Masukkan jumlah limit yang ingin ditambahkan.\n\n\`Contoh: ${m.prefix}addlimitall 50\``)
+            return m.reply(
+                `✨ *ᴀᴅᴅ ʟɪᴍɪᴛ ᴀʟʟ* ✨\n\n` +
+                `> Masukkan jumlah limit yang ingin ditambahkan.\n\n` +
+                `\`Contoh: ${m.prefix}addlimitall 50\``
+            )
         }
-        
+
         const groupMeta = m.groupMetadata
-        const participants = groupMeta.participants || []
-        
+        const participants = groupMeta?.participants || []
+
         if (participants.length === 0) {
-            return m.reply(`❌ *ɢᴀɢᴀʟ*\n\n> Tidak ada member di grup ini`)
+            return m.reply(`❌ *ɢᴀɢᴀʟ* ❌\n\n> Tidak ada member di grup ini`)
         }
-        
-        await m.react('🕕')
+
+        await m.react('🕕').catch(() => { })
         const db = getDatabase()
+        const seen = new Set()
         let successCount = 0
-        
+        let skipped = 0
+
         for (const participant of participants) {
-            const number = participant.jid?.replace(/[^0-9]/g, '') || ''
-            if (!number) continue
-            const jid = number + '@s.whatsapp.net'
+            const raw = participant.jid || participant.id || participant.lid
+            const resolved = resolveAnyLidToJid(raw, participants) || raw
+            const digits = String(resolved || '').split('@')[0].split(':')[0].replace(/\D/g, '')
+            if (!digits || digits.length > 15) {
+                skipped++
+                continue
+            }
+            const jid = `${digits}@s.whatsapp.net`
+            if (seen.has(jid)) continue
+            seen.add(jid)
+
+            const user = db.getUser(jid) || db.setUser(jid)
+            if (!user || user.energi === -1) {
+                skipped++
+                continue
+            }
             db.updateEnergi(jid, amount)
             successCount++
         }
 
+        const saved = await db.save()
+        if (!saved) {
+            await m.react('⚠️').catch(() => { })
+            return m.reply(`❌ *ɢᴀɢᴀʟ* ❌\n\n> Limit gagal disimpan ke database. Coba lagi.`)
+        }
+
         const gb = m?.groupMetadata
-        
-        await db.save()
-        await m.react('⚡')
+        await m.react('✅').catch(() => { })
         await m.reply(
-           `✅ Berhasil menambahkan limit ke semua member ( Total *${successCount}* Member ) di grup *${gb?.subject}*`,
-            )
-        
+            `✨ *ᴀᴅᴅ ʟɪᴍɪᴛ ᴀʟʟ ʙᴇʀʜᴀsɪʟ* ✨\n\n` +
+            `╭┈┈⬡「 📋 *ᴅᴇᴛᴀɪʟ* 」\n` +
+            `┃ 🏘️ Grup    : *${gb?.subject || '-'}*\n` +
+            `┃ ➕ Ditambah : *+${Number(amount).toLocaleString('id-ID')}*\n` +
+            `┃ 👥 Berhasil : *${successCount}* member\n` +
+            `┃ ⏭️ Dilewati : *${skipped}* member\n` +
+            `╰┈┈⬡\n\n` +
+            `> Member unlimited tidak diubah.`
+        )
     } catch (error) {
-        await m.react('☢')
-        await m.reply(te(m.prefix, m.command, m.pushName))
+        try { await m.react('☢').catch(() => { }) } catch { }
+        try { await m.reply(te(m.prefix, m.command, m.pushName)) } catch { }
     }
 }
 

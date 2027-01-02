@@ -10,7 +10,7 @@ import { giveTebakHint } from "../../src/lib/features/Itadori-tebak.js";
 
 const pluginConfig = {
   name: "hint",
-  alias: ["clue", "bantuan"],
+  alias: ["clue"],
   category: "tebak",
   description: "Minta petunjuk huruf untuk sesi tebak-tebakan yang aktif",
   usage: ".hint",

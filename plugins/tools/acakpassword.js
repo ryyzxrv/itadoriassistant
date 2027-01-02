@@ -4,7 +4,7 @@
  */
 const pluginConfig = {
   name: "acakpassword",
-  alias: ["passgen", "password"],
+  alias: ["acakpassword-passgen", "password"],
   category: "tools",
   description: "Acak password 8 karakter",
   usage: ".acakpassword",

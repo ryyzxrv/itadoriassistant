@@ -7,7 +7,7 @@ const CHANNEL_POST_REGEX =
 
 const pluginConfig = {
   name: "reactch",
-  alias: ["rch"],
+  alias: ["reactch-rch"],
   category: "tools",
   description: "Kirim reaksi emoji ke postingan WhatsApp Channel via API",
   usage: ".reactch <url_postingan> <emoji>",
